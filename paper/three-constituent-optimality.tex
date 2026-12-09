@@ -1,0 +1,415 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.02in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Sharp bounds and equality cases for three-constituent word-order optimality},pdfauthor={Su xinping}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\one}{\mathbf{1}}
+\DeclareMathOperator{\Sym}{Sym}
+\title{Sharp bounds and equality cases for three-constituent word-order optimality}
+\author{Su xinping \\ Independent researcher \\ \href{https://orcid.org/0009-0000-5308-3012}{ORCID 0009-0000-5308-3012}}
+\date{Revised 9 December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Ferrer-i-Cancho asked how negative the swap-distance optimality index $\Omega$
+can be for distributions on the six orders of three constituents. The lower
+bound is $-3/2$ whenever the index is defined. We characterize all distributions
+attaining it. Exactly four weights share a common value, and the two remaining
+weights lie at opposite orders and are both strictly above or both strictly
+below that value. The denominator vanishes precisely when at least five weights
+coincide. The proof uses a single placement of the ranked weights that
+minimizes every nested-prefix cost on the six-cycle. The zero coefficients in
+the resulting expansion then force the two-exception pattern.
+\end{abstract}
+\noindent\textbf{Keywords.} Word order, swap distance, permutohedron, equality cases.\\
+\textbf{MSC 2020.} 05C12, 90C20.
+
+\section{The question and the index}
+For a subject (S), verb (V), and object (O), the six linear orders form a
+cycle whose edges represent swaps of adjacent constituents. In cyclic order
+the vertices are
+\[
+\mathrm{SVO},\quad\mathrm{SOV},\quad\mathrm{OSV},\quad
+\mathrm{OVS},\quad\mathrm{VOS},\quad\mathrm{VSO}.
+\]
+The shortest-path distance on the cycle counts the fewest adjacent swaps
+between two orders. Franco-S\'anchez, Mart\'{\i}-Llobet, and Ferrer-i-Cancho
+used the mean of this distance to study word-order variation~\cite{franco}.
+Ferrer-i-Cancho subsequently proposed the normalized index $\Omega$.
+After treating distributions supported on two or three orders, he wrote,
+\textquotedblleft Thus the open problem is if $\Omega$ can be smaller than $-3/2$ when
+$n=3$ and $m>3$.\textquotedblright\ Here $n$ is the number of constituents
+and $m$ the number of orders having positive probability~\cite[Appendix~B.3]{ferrer}.
+
+Identify the vertices with $V=\{0,1,\ldots,5\}$ in the displayed order
+and set $d(u,v)=\min\{|u-v|,6-|u-v|\}$. For weights
+$p=(p_u)_{u\in V}$ with $p_u\geq 0$, put
+\[
+ D(p)=\sum_{u,v\in V}p_up_v d(u,v),\quad
+ L(p)=\min_{\sigma\in\Sym(V)}D(\sigma p),\quad
+ R(p)=\frac{1}{6!}\sum_{\sigma\in\Sym(V)}D(\sigma p),
+\]
+where $(\sigma p)_u=p_{\sigma^{-1}(u)}$. For a probability distribution,
+$D$ is the expected distance between two independent draws from $p$.
+The permutations in $L$ and $R$ reassign the six weights to the six
+vertices. All three quantities are homogeneous of degree two in $p$.
+The index is $\Omega(p)=(R(p)-D(p))/(R(p)-L(p))$ when $R(p)>L(p)$.
+If $R=L$, every rearrangement attains the same value and the quotient
+has zero denominator.
+
+\begin{theorem}\label{thm:bound}
+For every nonnegative assignment $p$ on $V$,
+\[
+                    2D(p)+3L(p)\leq 5R(p).
+\]
+Consequently $\Omega(p)\geq -3/2$ whenever the index is defined.
+For each $m\in\{4,5,6\}$, the minimum over distributions of support
+size $m$ with defined index is $-3/2$.
+\end{theorem}
+
+
+The earlier version~\cite{original} answered the lower-bound question and gave
+three attaining examples. A lower bound calibrates the scale of $\Omega$.
+An equality classification identifies which patterns of order frequencies
+produce the endpoint, and the denominator criterion identifies inputs for which
+an index value cannot be assigned. Here we obtain both classifications on the
+six-cycle. Ferrer-i-Cancho already described the globally minimizing
+placements for three constituents and showed that the endpoint is attainable
+with two positive weights~\cite[Appendices~B.3 and~C.5]{ferrer}.
+The prefix calculation below supplies a different proof of one minimizing
+placement and determines which coefficients can vanish. The four-constituent study~\cite{four} concerns a different graph
+with 24 vertices and finds the same reversed-pair pattern with lower bound
+$-66/49$ over all support sizes. Ferrer-i-Cancho already obtained this
+number for the two-positive-weight case~\cite[Appendix~B.3]{ferrer}. The six-cycle proof below uses simultaneous prefix minima specific to
+this graph.
+
+\section{A bound for nested subsets}
+Write $H(A,B)=\sum_{u\in A,v\in B}d(u,v)$.
+Fix the vertex order $(0,1,5,2,4,3)$, and let $I_i$ consist of its
+first $i$ vertices. This one order supplies a reference assignment
+for all subset sizes simultaneously.
+
+\begin{lemma}\label{lem:finite}
+If $A\subseteq B\subseteq V$, $|A|=i$, $|B|=j$, and $1\leq i\leq j$,
+then
+\begin{equation}\label{eq:finite}
+        2H(A,B)+3H(I_i,I_j)\leq 9i(j-1).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $i\leq j$, let $M_{ij}$ be the largest possible $H(A,B)$ with these
+sizes and let $W_{ij}=H(I_i,I_j)$. The entries in each cell of
+Table~\ref{tab:sums} are ordered by $j=i,\ldots,6$. To recover the
+maxima, for each $j$-subset $B$ compute
+$h_B(u)=\sum_{v\in B}d(u,v)$ for $u\in B$. The best $i$-subset of
+that $B$ has the $i$ largest values of $h_B$.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}rlll@{}}
+\hline
+$i$ & $M_{ij}$ & $W_{ij}$ & $9i(j-1)-2M_{ij}-3W_{ij}$ \\
+\hline
+1 & $0,3,5,7,8,9$ & $0,1,2,4,6,9$ & $0,0,2,1,2,0$ \\
+2 & $6,9,12,16,18$ & $2,5,8,13,18$ & $0,3,6,1,0$ \\
+3 & $12,18,23,27$ & $8,14,20,27$ & $6,3,2,0$ \\
+4 & $24,30,36$ & $20,28,36$ & $0,0,0$ \\
+5 & $36,45$ & $36,45$ & $0,0$ \\
+6 & $54$ & $54$ & $0$ \\
+\hline
+\end{tabular}
+\caption{Nested-subset distance sums and their slack in \eqref{eq:finite}.}
+\label{tab:sums}
+\end{table}
+The calculation can also be checked by hand using $\sum_{v\in V}d(u,v)=9$.
+Complementation gives
+$H(A,B)=9(i+j-6)+H(V\setminus B,V\setminus A)$.
+$M_{i6}=9i$, and $M_{1j}$ is the sum of the $j-1$ largest
+of $3,2,2,1,1$. This leaves $(i,j)=(2,2),(2,3),(2,4),(3,3)$.
+For two inner vertices at mutual distance $r=1,2,3$, the multisets
+of their total distances to each of the four remaining vertices are,
+respectively, $(3,3,5,5)$, $(2,4,4,4)$, and $(3,3,3,3)$.
+Adding the $j-2$ largest entries to $2r$ gives the three required
+two-vertex maxima. For three inner vertices the sum over the three
+unordered pairs is at most six. If one pair is antipodal, the distances
+from the third vertex to that pair sum to three. Otherwise each distance
+is at most two. Alternating vertices attain six. The $W_{ij}$ follow by
+summing the distances in the fixed prefixes. All slacks are nonnegative.
+\end{proof}
+
+\section{Proof of the bound and sharpness}
+\begin{proof}[Proof of Theorem~\ref{thm:bound}]
+Order the vertices so that their weights satisfy
+$s_1\geq\cdots\geq s_6\geq s_7=0$, breaking ties arbitrarily.
+Let $A_i$ be the first $i$ vertices and let $t_i=s_i-s_{i+1}$.
+Then $p=\sum_{i=1}^{6}t_i\one_{A_i}$. With
+$F((A_i))=\sum_{i,j=1}^6 t_it_jH(A_i,A_j)$, bilinearity gives
+$D(p)=F((A_i))$. Assigning $s_i$ to the $i$th vertex of the fixed
+reference order makes $L(p)\leq F((I_i))$.
+
+For a uniform permutation $\sigma$ and $i\leq j$, the ordered pairs
+in $A_i\times A_j$ comprise $i$ diagonal pairs and $i(j-1)$ pairs
+of distinct vertices. Each distinct pair maps to a uniformly random
+ordered pair of distinct vertices. Its mean distance is $9/5$.
+It follows that
+\[
+  \mathbb E\,H(\sigma A_i,\sigma A_j)=\tfrac95 i(j-1),\qquad
+  R(p)=\mathbb E\,F((\sigma A_i)).
+\]
+Multiply \eqref{eq:finite} by $t_i^2$ for $i=j$ and by $2t_it_j$ for
+$i<j$, and sum. Symmetry of $H$ and nonnegativity of the multipliers give
+$2D(p)+3L(p)\leq 2F((A_i))+3F((I_i))\leq5R(p)$.
+For $R>L$, division by $2(R-L)$ gives the asserted lower bound.
+
+For sharpness let $u,v$ be distinct and take
+$p=c\one-a e_u-b e_v$, where $\one$ is the all-ones vector,
+$e_u$ is the unit vector at $u$, and $0<a,b\leq c$.
+Put $K=54c^2-18c(a+b)$. The constant row sum of the distance matrix
+and its zero diagonal give
+\[
+         D(p)=K+2ab\,d(u,v).
+\]
+Under rearrangement, the two marked vertices can occupy any distinct
+positions, even if their weights are equal. The minimum distance is one,
+the mean is $9/5$, and the antipodal distance is three. Hence for
+antipodal $u,v$,
+\[
+  L=K+2ab,\quad R=K+\tfrac{18}{5}ab,\quad D=K+6ab,\qquad
+  \Omega=\frac{(9/5)-3}{(9/5)-1}=-\tfrac32.
+\]
+In particular $R-L=8ab/5>0$. The choices
+$(c,a,b)=(1,1,1),(2,2,1),(3,2,1)$ have respectively four, five, and
+six positive weights. Division by their total mass preserves the quotient
+and gives the desired distributions.
+\end{proof}
+
+\section{Classification of equality cases}\label{sec:equality}
+
+The fixed arrangement used in the proof of Theorem~\ref{thm:bound}
+minimizes the distance sum for every weight multiset. This observation also
+allows us to characterize both the equality cases and the assignments for
+which the index is undefined.
+
+\begin{lemma}[Simultaneous prefix minima]\label{lem:prefix-min}
+For every $A\subseteq B\subseteq V$ with $|A|=i$ and $|B|=j$, where
+$1\le i\le j\le 6$,
+\[
+ H(A,B)\ge W_{ij}:=H(I_i,I_j).
+\]
+Consequently, for every nonnegative assignment $p$ with sorted weights
+$s_1\ge\cdots\ge s_6\ge s_7=0$ and differences $t_i=s_i-s_{i+1}$,
+\begin{equation}\label{eq:exact-min}
+ L(p)=\sum_{i,j=1}^6 t_it_j H(I_i,I_j).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write $N_{ij}$ for the minimum over nested pairs of the indicated sizes.
+The constant row sum gives $N_{i6}=9i$ and, for $j<6$,
+\[
+ N_{ij}=9(i+j-6)+N_{6-j,6-i}.
+\]
+For $i=1$, the minimum is the sum of the $j-1$ smallest members of the
+multiset $(1,1,2,2,3)$, so its row is $(0,1,2,4,6,9)$.
+By symmetry and complementation, the remaining cases are $(2,2)$, $(2,3)$, $(2,4)$,
+and $(3,3)$. For the two-element inner set at mutual distance $r=1,2,3$,
+the distances from the two inner vertices to each of the four remaining
+vertices have sums $(3,3,5,5)$, $(2,4,4,4)$, and $(3,3,3,3)$, respectively.
+Adding the $j-2$ smallest entries to $2r$ and minimizing over $r$ gives
+$N_{22}=2$, $N_{23}=5$, and $N_{24}=8$. For three distinct vertices the
+three pair distances have sum at least four, since the six-cycle has no
+triangle; three consecutive vertices attain four. Thus $N_{33}=8$.
+Together these values give precisely the $W_{ij}$ column of
+Table~\ref{tab:sums}. The layer expansion and $t_it_j\ge0$ now show that
+no arrangement has smaller energy than the fixed reference arrangement,
+which proves \eqref{eq:exact-min}.
+\end{proof}
+
+Define the symmetric coefficients, displayed here for $i\le j$,
+\begin{align*}
+ B_{ij}&=9i(j-1)-2M_{ij}-3W_{ij},\\
+ G_{ij}&=9i(j-1)-5W_{ij},\\
+ Q_{ij}&=9i(j-1)-2H(A_i,A_j)-3W_{ij},
+\end{align*}
+where the $A_i$ are the nested prefixes of a descending ordering of the
+actual assignment $p$. For $i>j$, extend each coefficient by symmetry.
+By Lemmas~\ref{lem:finite} and~\ref{lem:prefix-min}, $Q_{ij}\ge B_{ij}\ge0$
+and the exact identities are
+\begin{align}
+ 5R(p)-2D(p)-3L(p)&=\sum_{i,j=1}^6 t_it_jQ_{ij},\label{eq:equality-slack}\\
+ 5(R(p)-L(p))&=\sum_{i,j=1}^6 t_it_jG_{ij}.\label{eq:denominator-slack}
+\end{align}
+The entries of $G_{ij}$ are given in Table~\ref{tab:mean-slack}; in
+particular, they are all nonnegative.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}rll@{}}
+\hline
+$i$ & $B_{ij}$, $j=i,\ldots,6$ & $G_{ij}$, $j=i,\ldots,6$ \\
+\hline
+1 & $0,0,2,1,2,0$ & $0,4,8,7,6,0$\\
+2 & $0,3,6,1,0$ & $8,11,14,7,0$\\
+3 & $6,3,2,0$ & $14,11,8,0$\\
+4 & $0,0,0$ & $8,4,0$\\
+5 & $0,0$ & $0,0$\\
+6 & $0$ & $0$\\
+\hline
+\end{tabular}
+\caption{Lower bounds on equality slacks and exact denominator slacks.}
+\label{tab:mean-slack}
+\end{table}
+
+\begin{lemma}[Degeneracy of the index]\label{lem:degenerate}
+For a nonnegative assignment $p$, $R(p)=L(p)$ if and only if at least
+five of its six weights are equal. In that case every rearrangement has
+the same energy, and $\Omega$ is undefined.
+\end{lemma}
+
+\begin{proof}
+Let $T=\{i:t_i>0\}$. Since the terms in \eqref{eq:denominator-slack}
+are nonnegative, the sum vanishes if and only if $G_{ij}=0$ for every
+$i,j\in T$. The positive diagonal entries $G_{22}$, $G_{33}$, and
+$G_{44}$ exclude $2,3,4$ from $T$. The entry $G_{15}>0$ excludes
+simultaneous membership of $1$ and $5$. All remaining admissible pairs
+have zero coefficient. Hence $R=L$ if and only if
+\[
+ T\subseteq\{1,6\}\quad\text{or}\quad T\subseteq\{5,6\}.
+\]
+These conditions say precisely that $s_2=\cdots=s_6$ or
+$s_1=\cdots=s_5$. They include the constant vector and the zero vector.
+Since $R$ is the average of all rearrangement energies and $L$ their
+minimum, $R=L$ implies that every rearrangement has energy $L$.
+\end{proof}
+
+\begin{theorem}[Complete equality classification]\label{thm:all-extremals}
+Let $p\ge0$ be an assignment on $V$ such that $R(p)>L(p)$. Then
+$\Omega(p)=-3/2$ if and only if there exist vertices $u,v\in V$ with
+$d(u,v)=3$ and real numbers $a,b>0$ for which one of the following holds:
+\begin{align*}
+ &p=c\one+a e_u+b e_v, &&c\ge0;\\
+ &p=c\one-a e_u-b e_v, &&c\ge\max\{a,b\}.
+\end{align*}
+Here $e_u$ denotes the unit vector at $u$. In particular, if $p$ is a
+probability distribution, the corresponding parameters satisfy
+$6c+a+b=1$ and $6c-a-b=1$, respectively.
+\end{theorem}
+
+\begin{proof}
+Suppose that $\Omega(p)=-3/2$. Because the denominator is positive,
+this is equivalent to $5R-2D-3L=0$. Each summand in
+\eqref{eq:equality-slack} is nonnegative, so $Q_{ij}=0$ for every
+$i,j\in T$, where $T=\{i:t_i>0\}$. In particular, $B_{ij}=0$ for all
+such pairs. The entry $B_{33}=6$ excludes $3$ from $T$. Every entry
+$B_{ij}$ with $i\in\{1,2\}$ and $j\in\{4,5\}$ is strictly positive.
+It follows that
+\begin{equation}\label{eq:gap-support}
+ T\subseteq\{1,2,6\}\quad\text{or}\quad T\subseteq\{4,5,6\}.
+\end{equation}
+(The sixth layer is constant, and its coefficients all vanish.)
+
+In the first case Lemma~\ref{lem:degenerate} forces $t_2>0$.
+The diagonal equality $Q_{22}=0$ then gives $H(A_2,A_2)=6$.
+Writing $A_2=\{u,v\}$ yields $2d(u,v)=6$, so the two largest weights
+occupy antipodal vertices. The gap restrictions give
+$s_3=s_4=s_5=s_6=c$ and $s_1\ge s_2>c$, hence
+$p=c\one+a e_u+b e_v$ for $a,b>0$.
+
+In the second case Lemma~\ref{lem:degenerate} forces $t_4>0$.
+The equality $Q_{44}=0$ gives $H(A_4,A_4)=24$. Write
+$V\setminus A_4=\{u,v\}$. By the complement identity,
+\[
+ H(A_4,A_4)=18+H(\{u,v\},\{u,v\})=18+2d(u,v).
+\]
+Thus $d(u,v)=3$. The gap restrictions give
+$s_1=s_2=s_3=s_4=c$ and $c>s_5\ge s_6\ge0$. Therefore
+$p=c\one-a e_u-b e_v$ with $0<a,b\le c$.
+
+Conversely, consider either of the stated forms, writing
+$p=c\one+\varepsilon(a e_u+b e_v)$, where $\varepsilon\in\{1,-1\}$.
+The zero diagonal and constant row sum of the distance matrix yield
+\[
+ D(p)=K+2ab\,d(u,v),\qquad
+ K=54c^2+18\varepsilon c(a+b).
+\]
+Every rearrangement is obtained by placing the two distinguished weights
+at distinct vertices. All such placements are possible, even if the
+weights are equal. The minimum and the uniform mean of their mutual
+distance are one and $9/5$, respectively. Consequently,
+\[
+ L=K+2ab,\qquad R=K+\tfrac{18}{5}ab,\qquad D=K+6ab.
+\]
+As $R-L=8ab/5>0$, the index is defined and equals $-3/2$.
+This also proves sufficiency without assuming a strict ordering among
+equal weights or strict positivity of the baseline $c$.
+\end{proof}
+
+\paragraph{Consequences.}
+For probability distributions, the support sizes at which the bound is
+attained are exactly $2,4,5,6$. In the first family, $c=0$ gives support
+size two and $c>0$ gives support size six. In the second family, the
+number of zero coordinates is the number of parameters among $a,b$
+that equal $c$; the possible support sizes are therefore four, five,
+and six. No defined-index distribution of support size three attains
+$-3/2$. Nevertheless the infimum for support size three is $-3/2$:
+for $\delta>0$, the normalized assignment proportional to
+$(1,\delta,0,1,0,0)$ has support size three and tends as $\delta\to0^+$
+to an antipodal two-point distribution with positive denominator.
+The functions $D,R,L$ are continuous (the latter is a finite minimum),
+so the quotient converges to $-3/2$.
+
+If the denominator-free equality $2D+3L=5R$ is considered instead,
+its solutions are exactly the two families in
+Theorem~\ref{thm:all-extremals} together with the degenerate assignments
+of Lemma~\ref{lem:degenerate}. In particular, one must not interpret the
+quotient at a degenerate assignment as an extremal value of $\Omega$.
+
+
+\paragraph{Formal verification.}
+\begin{sloppypar}
+The accompanying Lean file uses Lean 4.36.0 and mathlib v4.36.0. The theorems
+\texttt{distance\_is\_shortest} and \texttt{random\_mean\_eq} identify the
+metric and the random baseline. The lower bound is \texttt{core\_bound}.
+The theorem \texttt{reference\_minimizes} gives the exact minimizing placement.
+The equality classification is \texttt{omega\_equality\_iff}, and
+\texttt{R\_eq\_L\_iff\_five\_equal} characterizes zero denominators.
+The two classifications are stated in sorted coordinates in Lean, with
+existence of a sorting permutation proved there. The axiom audit reports
+\texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
+The support classification and the support-three limit argument are given
+in the manuscript. An independent Python script checks the finite tables
+using integer and rational arithmetic.
+\end{sloppypar}
+
+\paragraph{Contributions.}
+The initial layer-decomposition argument and finite Lean certificate were
+supplied by the author from a Jarvis-assisted investigation. OpenAI's Codex
+assisted with the sharpness argument, Lean formalization, verification,
+and preparation of the manuscript and its equality revision.
+
+\begin{thebibliography}{9}
+\bibitem{franco}
+V. Franco-S\'anchez, A. Mart\'{\i}-Llobet, and R. Ferrer-i-Cancho,
+Swap distance minimization beyond entropy minimization in word order variation,
+\emph{Journal of Quantitative Linguistics} \textbf{33} (2026), 305--353.
+\href{https://doi.org/10.1080/09296174.2025.2585611}{doi:10.1080/09296174.2025.2585611}.
+\bibitem{ferrer}
+R. Ferrer-i-Cancho, How to measure the optimality of word or gesture order
+with respect to the principle of swap distance minimization, arXiv preprint,
+version 7 (2026).
+\href{https://arxiv.org/abs/2604.01938v7}{arXiv:2604.01938v7}.
+\bibitem{original}
+Su xinping, A sharp lower bound for word-order optimality on the
+three-constituent permutohedron, first version (2026).
+\href{https://doi.org/10.5281/zenodo.24979514}{doi:10.5281/zenodo.24979514}.
+\bibitem{four}
+Su xinping, The sharp lower bound and equality cases for four-constituent
+word-order optimality, version 1.0.0 (2026).
+\href{https://doi.org/10.5281/zenodo.24994910}{doi:10.5281/zenodo.24994910}.
+\end{thebibliography}
+\end{document}

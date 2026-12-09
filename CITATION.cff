@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the preprint or this release."
+title: "Sharp bounds and equality cases for three-constituent word-order optimality"
+authors:
+  - family-names: Su
+    given-names: xinping
+    orcid: "https://orcid.org/0009-0000-5308-3012"
+version: 2.0.0
+date-released: 2026-12-09
+repository-code: "https://github.com/piggy20060821/word-order-three-equality"
